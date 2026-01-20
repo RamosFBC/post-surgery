@@ -6,8 +6,13 @@ import sys
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 from langgraph.checkpoint.memory import InMemorySaver
+from langfuse.callback import CallbackHandler
 from backend.data.patient_adapter import get_maria_helena_context
 from backend.modules.agents.post_surgery_agent import create_post_surgery_agent
+
+# Initialize Langfuse Callback Handler
+# Ensure LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY, LANGFUSE_HOST are in env
+langfuse_handler = CallbackHandler()
 
 # UI Translations
 UI_BIBLE = {
@@ -170,7 +175,10 @@ if prompt := st.chat_input(T["chat_placeholder"]):
         message_placeholder.markdown(T["thinking"])
         
         try:
-            config = {"configurable": {"thread_id": st.session_state.thread_id}}
+            config = {
+                "configurable": {"thread_id": st.session_state.thread_id},
+                "callbacks": [langfuse_handler]
+            }
             
             # Invoke agent
             # Note: We only pass the NEW message. LangGraph checkpointer handles history.
