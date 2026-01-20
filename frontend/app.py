@@ -6,7 +6,7 @@ import sys
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 from langgraph.checkpoint.memory import InMemorySaver
-from langfuse.callback import CallbackHandler
+from langfuse.langchain import CallbackHandler
 from backend.data.patient_adapter import get_maria_helena_context
 from backend.modules.agents.post_surgery_agent import create_post_surgery_agent
 
