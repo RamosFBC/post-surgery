@@ -1,0 +1,15 @@
+[project]
+name = "post-surgery"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "deepagents>=0.3.6",
+    "langchain>=1.2.6",
+    "langchain-openai>=1.1.7",
+    "langgraph>=1.0.6",
+    "python-dotenv>=1.2.1",
+    "streamlit>=1.53.0",
+    "tavily-python>=0.7.19",
+]
